@@ -1,4 +1,3 @@
-import { clsx } from 'clsx'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -6,20 +5,19 @@ import {
   CircleAlert,
   Sparkles,
   TrendingUp,
-  Wand2,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHeader } from '../components/AppShell'
 import { AreaChart, Sparkline, SpendingBars } from '../components/charts'
 import {
-  Button,
   Card,
   CategoryChip,
   Dot,
+  HeroButton,
   Money,
   Pill,
-  ProgressBar,
   SectionLabel,
+  heroSurface,
 } from '../components/ui'
 import {
   ACCOUNT_BY_ID,
@@ -31,6 +29,7 @@ import {
   spendingByGroup,
 } from '../lib/data'
 import { formatDate, formatLongDate, money, percent } from '../lib/format'
+import { matchesFilter } from '../lib/plan'
 import { useStore } from '../lib/store'
 
 const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -41,6 +40,7 @@ export function Dashboard() {
   const assignedShare = view.totals.assigned / view.month.income
   const spent = Math.abs(view.totals.activity)
   const overspentTotal = view.overspent.reduce((acc, r) => acc - r.available, 0)
+  const needsFunding = view.rows.filter((r) => matchesFilter(r, 'underfunded')).length
   const spending = spendingByGroup(view)
   const recent = txns.slice(0, 6)
 
@@ -57,87 +57,92 @@ export function Dashboard() {
             ? `You still have ${money(view.readyToAssign, { cents: false })} to give a job this month.`
             : 'Every dollar has a job. Nice work.'
         }
-        actions={
-          <span className="hidden sm:block">
-            <Button variant="primary" onClick={autoAssign}>
-              <Wand2 size={14} /> Assign to targets
-            </Button>
-          </span>
-        }
       />
 
       <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-12">
         {/* ------------------------------------------------ ready to assign */}
-        <Card className="grain relative overflow-hidden p-5 sm:p-6 lg:col-span-7">
+        <section
+          style={heroSurface(view.readyToAssign)}
+          className="grain relative overflow-hidden rounded-2xl p-5 shadow-[var(--shadow-card)] sm:p-6 lg:col-span-7"
+        >
           <div
             className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full"
             style={{
-              background:
-                'radial-gradient(circle, color-mix(in srgb, var(--ink) 7%, transparent), transparent 68%)',
+              background: 'radial-gradient(circle, rgba(255,255,255,0.13), transparent 68%)',
             }}
           />
           <div className="relative">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <SectionLabel>Ready to assign</SectionLabel>
-                <div className="mt-2.5 flex items-baseline gap-2">
-                  <span
-                    className={clsx(
-                      'tnum font-display text-[44px] leading-none tracking-tight sm:text-[56px]',
-                      view.readyToAssign < 0 && 'text-neg',
-                    )}
-                  >
+                <div className="text-[10.5px] font-medium uppercase leading-none tracking-[0.13em] opacity-70">
+                  Ready to assign
+                </div>
+                <div className="mt-2.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="tnum font-display text-[44px] leading-none tracking-tight sm:text-[56px]">
                     {money(view.readyToAssign, { cents: false })}
                   </span>
+                  <span className="text-[12.5px] opacity-80">
+                    {view.readyToAssign > 0.005
+                      ? 'What’s it for?'
+                      : view.readyToAssign < -0.005
+                        ? 'You’ve assigned more than you have.'
+                        : 'Every dollar has a job.'}
+                  </span>
                 </div>
-                <p className="mt-2 text-[12px] text-muted">
+                <p className="mt-2 text-[12px] opacity-75">
                   of {money(view.month.income, { cents: false })} income this month
                 </p>
               </div>
               <div className="hidden shrink-0 items-center gap-1.5 sm:flex">
                 {view.overspent.length > 0 && (
-                  <Pill tone="neg">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-1 text-[11px] font-medium leading-none">
                     <CircleAlert size={11} /> {view.overspent.length} over
-                  </Pill>
+                  </span>
                 )}
-                {view.underfunded.length > 0 && (
-                  <Pill tone="warn">{view.underfunded.length} underfunded</Pill>
+                {needsFunding > 0 && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-1 text-[11px] font-medium leading-none">
+                    {needsFunding} underfunded
+                  </span>
                 )}
               </div>
             </div>
 
             <div className="mt-6">
               <div className="mb-2 flex items-baseline justify-between text-[11px]">
-                <span className="text-muted">
-                  <span className="font-medium text-ink">{percent(assignedShare)}</span> of income
-                  assigned
+                <span className="opacity-80">
+                  <span className="font-semibold">{percent(assignedShare)}</span> of income assigned
                 </span>
-                <span className="tnum text-faint">
+                <span className="tnum opacity-70">
                   {money(view.totals.assigned, { cents: false })} /{' '}
                   {money(view.month.income, { cents: false })}
                 </span>
               </div>
-              <ProgressBar value={assignedShare} height={6} />
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/20">
+                <div
+                  className="h-full rounded-full bg-white/85 transition-[width] duration-500"
+                  style={{ width: `${Math.min(1, assignedShare) * 100}%` }}
+                />
+              </div>
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              <Button variant="primary" size="sm" onClick={autoAssign}>
+              <HeroButton size="sm" onClick={autoAssign} disabled={view.readyToAssign <= 0.005}>
                 <Sparkles size={13} /> Auto-assign
-              </Button>
+              </HeroButton>
               {overspentTotal > 0 && (
-                <Button size="sm" onClick={coverOverspending}>
+                <HeroButton variant="ghost" size="sm" onClick={coverOverspending}>
                   <CircleAlert size={13} /> Cover {money(overspentTotal)} over
-                </Button>
+                </HeroButton>
               )}
               <Link
                 to="/budget"
-                className="ml-auto flex items-center gap-1 text-[12px] font-medium text-ink-2 transition-colors hover:text-ink"
+                className="ml-auto flex items-center gap-1 text-[12px] font-medium opacity-85 transition-opacity hover:opacity-100"
               >
                 Open budget <ArrowRight size={13} />
               </Link>
             </div>
           </div>
-        </Card>
+        </section>
 
         {/* --------------------------------------------------------- stats */}
         <div className="grid grid-cols-2 gap-3.5 lg:col-span-5">

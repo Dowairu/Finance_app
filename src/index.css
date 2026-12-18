@@ -25,6 +25,10 @@
   --warn: #96621a;
   --warn-soft: #faeeda;
 
+  /* state-coloured hero surface (Ready to assign card) */
+  --hero: #1b6b45;
+  --hero-fg: #f5f1e5;
+
   --shadow-card: 0 1px 2px rgba(26, 24, 20, 0.04), 0 12px 32px -18px rgba(26, 24, 20, 0.22);
   --shadow-pop: 0 2px 4px rgba(26, 24, 20, 0.06), 0 24px 64px -24px rgba(26, 24, 20, 0.35);
 
@@ -42,6 +46,9 @@
   --faint: #6b6558;
   --line: #2b2924;
   --line-strong: #3b382f;
+
+  --hero: #1e764c;
+  --hero-fg: #f5f1e6;
 
   --pos: #64c491;
   --pos-soft: #15291e;

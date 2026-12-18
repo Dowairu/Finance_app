@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type ButtonHTMLAttributes,
+  type CSSProperties,
   type InputHTMLAttributes,
   type ReactNode,
 } from 'react'
@@ -81,6 +82,77 @@ export function IconButton({
       {...rest}
     >
       {children}
+    </button>
+  )
+}
+
+/* ----------------------------------------------------------------- heroes */
+
+/**
+ * Surface for the Ready to assign card. The card itself carries the state:
+ * green with money to assign, brick red when over-assigned, ink at zero.
+ */
+export function heroSurface(ready: number): CSSProperties {
+  if (ready < -0.005) return { background: 'var(--neg)', color: '#fdf5ef' }
+  if (ready > 0.005) return { background: 'var(--hero)', color: 'var(--hero-fg)' }
+  return { background: 'var(--ink)', color: 'var(--canvas)' }
+}
+
+export function HeroButton({
+  variant = 'solid',
+  size = 'md',
+  className,
+  children,
+  ...rest
+}: Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className'> & {
+  variant?: 'solid' | 'ghost'
+  size?: 'sm' | 'md'
+  className?: string
+}) {
+  return (
+    <button
+      className={clsx(
+        'inline-flex select-none items-center justify-center gap-1.5 rounded-full font-medium',
+        'transition-[background-color,transform,opacity] duration-150 active:scale-[0.985]',
+        'disabled:pointer-events-none disabled:opacity-40',
+        variant === 'solid'
+          ? 'bg-[#f7f3e7] text-[#1c2b22] shadow-[0_1px_2px_rgba(0,0,0,0.18)] hover:bg-white'
+          : 'border border-white/30 text-current hover:bg-white/10',
+        size === 'sm' ? 'h-8 px-3 text-[12.5px]' : 'h-9 px-4 text-[13px]',
+        className,
+      )}
+      {...rest}
+    >
+      {children}
+    </button>
+  )
+}
+
+export function FilterChip({
+  active,
+  count,
+  className,
+  children,
+  ...rest
+}: ButtonHTMLAttributes<HTMLButtonElement> & { active: boolean; count?: number }) {
+  return (
+    <button
+      aria-pressed={active}
+      className={clsx(
+        'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition-colors',
+        active
+          ? 'border-ink bg-surface text-ink shadow-[0_1px_2px_rgba(26,24,20,0.06)]'
+          : 'border-transparent bg-canvas-2 text-muted hover:text-ink',
+        className,
+      )}
+      {...rest}
+    >
+      {children}
+      {count !== undefined && (
+        <span className={clsx('tnum text-[10.5px]', active ? 'text-muted' : 'text-faint')}>
+          {count}
+        </span>
+      )}
     </button>
   )
 }

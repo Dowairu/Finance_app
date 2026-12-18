@@ -32,6 +32,7 @@ export interface CategoryDef {
   name: string
   groupId: string
   color: string
+  emoji: string
   target?: Target
   /** December (current month) baseline — the source of truth */
   assigned: number
@@ -45,6 +46,7 @@ export interface Row {
   name: string
   groupId: string
   color: string
+  emoji: string
   target?: Target
   assigned: number
   activity: number

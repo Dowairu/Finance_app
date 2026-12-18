@@ -33,39 +33,39 @@ export const GROUPS: Group[] = [
 
 export const CATEGORY_DEFS: CategoryDef[] = [
   // Bills
-  { id: 'mortgage', name: 'Mortgage', groupId: 'bills', color: CATEGORY_COLORS.slate, target: { amount: 2450, cadence: 'monthly' }, assigned: 2450, activity: -2450, carryIn: 0 },
-  { id: 'utilities', name: 'Utilities', groupId: 'bills', color: CATEGORY_COLORS.slate, target: { amount: 210, cadence: 'monthly' }, assigned: 210, activity: -186.42, carryIn: 0 },
-  { id: 'internet', name: 'Internet', groupId: 'bills', color: CATEGORY_COLORS.slate, target: { amount: 80, cadence: 'monthly' }, assigned: 80, activity: -80, carryIn: 0 },
-  { id: 'phone', name: 'Phone', groupId: 'bills', color: CATEGORY_COLORS.slate, target: { amount: 65, cadence: 'monthly' }, assigned: 65, activity: -65, carryIn: 0 },
-  { id: 'insurance', name: 'Insurance', groupId: 'bills', color: CATEGORY_COLORS.slate, target: { amount: 240, cadence: 'monthly' }, assigned: 240, activity: -240, carryIn: 0 },
+  { id: 'mortgage', name: 'Mortgage', groupId: 'bills', color: CATEGORY_COLORS.slate, emoji: '🏠', target: { amount: 2450, cadence: 'monthly' }, assigned: 2450, activity: -2450, carryIn: 0 },
+  { id: 'utilities', name: 'Utilities', groupId: 'bills', color: CATEGORY_COLORS.slate, emoji: '💡', target: { amount: 210, cadence: 'monthly' }, assigned: 210, activity: -186.42, carryIn: 0 },
+  { id: 'internet', name: 'Internet', groupId: 'bills', color: CATEGORY_COLORS.slate, emoji: '🌐', target: { amount: 80, cadence: 'monthly' }, assigned: 80, activity: -80, carryIn: 0 },
+  { id: 'phone', name: 'Phone', groupId: 'bills', color: CATEGORY_COLORS.slate, emoji: '📱', target: { amount: 65, cadence: 'monthly' }, assigned: 65, activity: -65, carryIn: 0 },
+  { id: 'insurance', name: 'Insurance', groupId: 'bills', color: CATEGORY_COLORS.slate, emoji: '🛡️', target: { amount: 240, cadence: 'monthly' }, assigned: 240, activity: -240, carryIn: 0 },
 
   // Everyday
-  { id: 'groceries', name: 'Groceries', groupId: 'everyday', color: CATEGORY_COLORS.sage, target: { amount: 620, cadence: 'monthly' }, assigned: 620, activity: -498.37, carryIn: 0 },
-  { id: 'transport', name: 'Transportation', groupId: 'everyday', color: CATEGORY_COLORS.sage, target: { amount: 180, cadence: 'monthly' }, assigned: 180, activity: -142.8, carryIn: 0 },
-  { id: 'dining', name: 'Dining Out', groupId: 'everyday', color: CATEGORY_COLORS.sage, target: { amount: 260, cadence: 'monthly' }, assigned: 260, activity: -302.45, carryIn: 0 },
-  { id: 'coffee', name: 'Coffee', groupId: 'everyday', color: CATEGORY_COLORS.sage, target: { amount: 60, cadence: 'monthly' }, assigned: 60, activity: -47.5, carryIn: 0 },
+  { id: 'groceries', name: 'Groceries', groupId: 'everyday', color: CATEGORY_COLORS.sage, emoji: '🛒', target: { amount: 620, cadence: 'monthly' }, assigned: 620, activity: -498.37, carryIn: 0 },
+  { id: 'transport', name: 'Transportation', groupId: 'everyday', color: CATEGORY_COLORS.sage, emoji: '🚇', target: { amount: 180, cadence: 'monthly' }, assigned: 180, activity: -142.8, carryIn: 0 },
+  { id: 'dining', name: 'Dining Out', groupId: 'everyday', color: CATEGORY_COLORS.sage, emoji: '🍽️', target: { amount: 260, cadence: 'monthly' }, assigned: 260, activity: -302.45, carryIn: 0 },
+  { id: 'coffee', name: 'Coffee', groupId: 'everyday', color: CATEGORY_COLORS.sage, emoji: '☕', target: { amount: 60, cadence: 'monthly' }, assigned: 60, activity: -47.5, carryIn: 0 },
 
   // True expenses
-  { id: 'auto', name: 'Auto Maintenance', groupId: 'true', color: CATEGORY_COLORS.ochre, target: { amount: 120, cadence: 'monthly' }, assigned: 120, activity: 0, carryIn: 220 },
-  { id: 'home', name: 'Home Maintenance', groupId: 'true', color: CATEGORY_COLORS.ochre, target: { amount: 150, cadence: 'monthly' }, assigned: 150, activity: -89, carryIn: 150 },
-  { id: 'medical', name: 'Medical', groupId: 'true', color: CATEGORY_COLORS.ochre, target: { amount: 90, cadence: 'monthly' }, assigned: 90, activity: -25, carryIn: 90 },
-  { id: 'subs', name: 'Subscriptions', groupId: 'true', color: CATEGORY_COLORS.ochre, target: { amount: 74, cadence: 'monthly' }, assigned: 74, activity: -74, carryIn: 0 },
-  { id: 'travel', name: 'Travel', groupId: 'true', color: CATEGORY_COLORS.ochre, target: { amount: 300, cadence: 'refill' }, assigned: 300, activity: 0, carryIn: 600 },
+  { id: 'auto', name: 'Auto Maintenance', groupId: 'true', color: CATEGORY_COLORS.ochre, emoji: '🚗', target: { amount: 120, cadence: 'monthly' }, assigned: 120, activity: 0, carryIn: 220 },
+  { id: 'home', name: 'Home Maintenance', groupId: 'true', color: CATEGORY_COLORS.ochre, emoji: '🔧', target: { amount: 150, cadence: 'monthly' }, assigned: 150, activity: -89, carryIn: 150 },
+  { id: 'medical', name: 'Medical', groupId: 'true', color: CATEGORY_COLORS.ochre, emoji: '🩺', target: { amount: 90, cadence: 'monthly' }, assigned: 90, activity: -25, carryIn: 90 },
+  { id: 'subs', name: 'Subscriptions', groupId: 'true', color: CATEGORY_COLORS.ochre, emoji: '📺', target: { amount: 74, cadence: 'monthly' }, assigned: 74, activity: -74, carryIn: 0 },
+  { id: 'travel', name: 'Travel', groupId: 'true', color: CATEGORY_COLORS.ochre, emoji: '✈️', target: { amount: 300, cadence: 'refill' }, assigned: 300, activity: 0, carryIn: 600 },
 
   // Quality of life
-  { id: 'shopping', name: 'Shopping', groupId: 'life', color: CATEGORY_COLORS.plum, target: { amount: 150, cadence: 'monthly' }, assigned: 100, activity: -88.2, carryIn: 0 },
-  { id: 'entertainment', name: 'Entertainment', groupId: 'life', color: CATEGORY_COLORS.plum, target: { amount: 80, cadence: 'monthly' }, assigned: 80, activity: -34, carryIn: 0 },
-  { id: 'fitness', name: 'Fitness', groupId: 'life', color: CATEGORY_COLORS.plum, target: { amount: 45, cadence: 'monthly' }, assigned: 45, activity: -45, carryIn: 0 },
-  { id: 'gifts', name: 'Gifts', groupId: 'life', color: CATEGORY_COLORS.plum, target: { amount: 50, cadence: 'refill' }, assigned: 50, activity: -20, carryIn: 0 },
+  { id: 'shopping', name: 'Shopping', groupId: 'life', color: CATEGORY_COLORS.plum, emoji: '🛍️', target: { amount: 150, cadence: 'monthly' }, assigned: 100, activity: -88.2, carryIn: 0 },
+  { id: 'entertainment', name: 'Entertainment', groupId: 'life', color: CATEGORY_COLORS.plum, emoji: '🎬', target: { amount: 80, cadence: 'monthly' }, assigned: 80, activity: -34, carryIn: 0 },
+  { id: 'fitness', name: 'Fitness', groupId: 'life', color: CATEGORY_COLORS.plum, emoji: '🏋️', target: { amount: 45, cadence: 'monthly' }, assigned: 45, activity: -45, carryIn: 0 },
+  { id: 'gifts', name: 'Gifts', groupId: 'life', color: CATEGORY_COLORS.plum, emoji: '🎁', target: { amount: 50, cadence: 'refill' }, assigned: 50, activity: -20, carryIn: 0 },
 
   // Savings
-  { id: 'emergency', name: 'Emergency Fund', groupId: 'goals', color: CATEGORY_COLORS.teal, target: { amount: 500, cadence: 'monthly' }, assigned: 500, activity: 0, carryIn: 3700 },
-  { id: 'vacation', name: 'Vacation', groupId: 'goals', color: CATEGORY_COLORS.teal, target: { amount: 250, cadence: 'by-date', due: 'Jun 2027' }, assigned: 250, activity: 0, carryIn: 1200 },
-  { id: 'retirement', name: 'Retirement', groupId: 'goals', color: CATEGORY_COLORS.teal, target: { amount: 400, cadence: 'monthly' }, assigned: 400, activity: 0, carryIn: 2400 },
+  { id: 'emergency', name: 'Emergency Fund', groupId: 'goals', color: CATEGORY_COLORS.teal, emoji: '💰', target: { amount: 500, cadence: 'monthly' }, assigned: 500, activity: 0, carryIn: 3700 },
+  { id: 'vacation', name: 'Vacation', groupId: 'goals', color: CATEGORY_COLORS.teal, emoji: '🏝️', target: { amount: 250, cadence: 'by-date', due: 'Jun 2027' }, assigned: 250, activity: 0, carryIn: 1200 },
+  { id: 'retirement', name: 'Retirement', groupId: 'goals', color: CATEGORY_COLORS.teal, emoji: '🌱', target: { amount: 400, cadence: 'monthly' }, assigned: 400, activity: 0, carryIn: 2400 },
 
   // Debt
-  { id: 'card', name: 'Credit Card Payment', groupId: 'debt', color: CATEGORY_COLORS.rust, target: { amount: 320, cadence: 'payoff' }, assigned: 320, activity: -320, carryIn: 0 },
-  { id: 'student', name: 'Student Loan', groupId: 'debt', color: CATEGORY_COLORS.rust, target: { amount: 285, cadence: 'payoff' }, assigned: 285, activity: -285, carryIn: 0 },
+  { id: 'card', name: 'Credit Card Payment', groupId: 'debt', color: CATEGORY_COLORS.rust, emoji: '💳', target: { amount: 320, cadence: 'payoff' }, assigned: 320, activity: -320, carryIn: 0 },
+  { id: 'student', name: 'Student Loan', groupId: 'debt', color: CATEGORY_COLORS.rust, emoji: '🎓', target: { amount: 285, cadence: 'payoff' }, assigned: 285, activity: -285, carryIn: 0 },
 ]
 
 export const CATEGORY_BY_ID = new Map(CATEGORY_DEFS.map((c) => [c.id, c]))
@@ -119,11 +119,16 @@ export function computeMonth(
     })
   }
 
+  let carryDeduction = 0
+
   if (index > CURRENT_MONTH_INDEX) {
     for (let i = CURRENT_MONTH_INDEX; i < index; i++) {
       for (const d of CATEGORY_DEFS) {
         const s = state.get(d.id)!
-        state.set(d.id, { assigned: 0, activity: 0, available: s.available })
+        // Cash overspending doesn't roll over as a negative envelope — it comes
+        // out of next month's Ready to assign, the way YNAB handles it.
+        if (s.available < -0.005) carryDeduction += -s.available
+        state.set(d.id, { assigned: 0, activity: 0, available: Math.max(0, s.available) })
       }
     }
   } else if (index < CURRENT_MONTH_INDEX) {
@@ -149,6 +154,7 @@ export function computeMonth(
       name: d.name,
       groupId: d.groupId,
       color: d.color,
+      emoji: d.emoji,
       target: d.target,
       assigned,
       activity: s.activity,
@@ -180,7 +186,7 @@ export function computeMonth(
     rows,
     groups,
     totals,
-    readyToAssign: month.income - totals.assigned,
+    readyToAssign: month.income - totals.assigned - carryDeduction,
     overspent: rows.filter((r) => r.available < -0.005),
     underfunded: rows.filter(
       (r) => r.target && r.assigned < r.target.amount && r.target.cadence !== 'payoff',

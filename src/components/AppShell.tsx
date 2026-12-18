@@ -1,8 +1,6 @@
 import { clsx } from 'clsx'
 import {
   BarChart3,
-  ChevronLeft,
-  ChevronRight,
   ChevronsUpDown,
   Command,
   CornerDownLeft,
@@ -18,7 +16,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { ACCOUNTS, CATEGORY_DEFS, CURRENT_MONTH_INDEX, MONTHS } from '../lib/data'
+import { ACCOUNTS, CATEGORY_DEFS, CURRENT_MONTH_INDEX } from '../lib/data'
 import { money } from '../lib/format'
 import { useStore } from '../lib/store'
 import { Button, CategoryChip, Field, IconButton, Modal, Select, TextInput } from './ui'
@@ -251,8 +249,6 @@ function TopBar({
         <span className="font-display text-[19px] leading-none tracking-tight">Ledger</span>
       </div>
 
-      <MonthStepper className="hidden lg:flex" />
-
       <div className="ml-auto flex items-center gap-1">
         <button
           onClick={onSearch}
@@ -275,36 +271,6 @@ function TopBar({
         </span>
       </div>
     </header>
-  )
-}
-
-export function MonthStepper({ className }: { className?: string }) {
-  const { monthIndex, setMonthIndex, view } = useStore()
-  return (
-    <div className={clsx('flex items-center gap-0.5', className)}>
-      <IconButton
-        label="Previous month"
-        disabled={monthIndex === 0}
-        onClick={() => setMonthIndex(monthIndex - 1)}
-        className="size-7 disabled:opacity-30"
-      >
-        <ChevronLeft size={15} />
-      </IconButton>
-      <button
-        onClick={() => setMonthIndex(CURRENT_MONTH_INDEX)}
-        className="min-w-[124px] rounded-full px-2 py-1 text-center text-[12.5px] font-medium text-ink transition-colors hover:bg-canvas-2"
-      >
-        {view.month.label}
-      </button>
-      <IconButton
-        label="Next month"
-        disabled={monthIndex === MONTHS.length - 1}
-        onClick={() => setMonthIndex(monthIndex + 1)}
-        className="size-7 disabled:opacity-30"
-      >
-        <ChevronRight size={15} />
-      </IconButton>
-    </div>
   )
 }
 

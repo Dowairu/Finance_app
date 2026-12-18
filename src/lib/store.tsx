@@ -25,6 +25,13 @@ interface Store {
   setAssigned: (categoryId: string, amount: number) => void
   coverOverspending: () => void
   autoAssign: () => void
+  /** True when the visible month has been edited away from its baseline */
+  hasOverrides: boolean
+  /** Discards every edit made to the visible month */
+  resetMonth: () => void
+  /** Free-text note attached to the visible month */
+  note: string
+  setNote: (text: string) => void
   theme: Theme
   toggleTheme: () => void
   txns: Txn[]
@@ -42,10 +49,20 @@ function readTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
+function readNotes(): Record<string, string> {
+  try {
+    const raw = window.localStorage.getItem('ledger-notes')
+    return raw ? (JSON.parse(raw) as Record<string, string>) : {}
+  } catch {
+    return {}
+  }
+}
+
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [monthIndex, setMonthIndex] = useState(CURRENT_MONTH_INDEX)
   const [theme, setTheme] = useState<Theme>(readTheme)
   const [overrides, setOverrides] = useState<Record<string, Record<string, number>>>({})
+  const [notes, setNotes] = useState<Record<string, string>>(readNotes)
   const [txns, setTxns] = useState<Txn[]>(TRANSACTIONS)
 
   useEffect(() => {
@@ -112,6 +129,32 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setTxns((prev) => [{ ...txn, id: `t-${Date.now()}` }, ...prev])
   }, [])
 
+  const hasOverrides = Object.keys(monthOverrides).length > 0
+
+  const resetMonth = useCallback(() => {
+    setOverrides((prev) => {
+      if (!(monthKey in prev)) return prev
+      const next = { ...prev }
+      delete next[monthKey]
+      return next
+    })
+  }, [monthKey])
+
+  const setNote = useCallback(
+    (text: string) => {
+      setNotes((prev) => {
+        const next = { ...prev, [monthKey]: text }
+        try {
+          window.localStorage.setItem('ledger-notes', JSON.stringify(next))
+        } catch {
+          // storage unavailable — keep the note in memory for this session
+        }
+        return next
+      })
+    },
+    [monthKey],
+  )
+
   const value: Store = {
     monthIndex,
     setMonthIndex,
@@ -119,6 +162,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setAssigned,
     coverOverspending,
     autoAssign,
+    hasOverrides,
+    resetMonth,
+    note: notes[monthKey] ?? '',
+    setNote,
     theme,
     toggleTheme,
     txns,
