@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+*.tsbuildinfo
+
+# third-party reference screenshots (see research/ynab-teardown.md)
+research/*.png
+.DS_Store

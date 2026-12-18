@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   Monochrome UI. Colour is reserved for money direction only.
+   --------------------------------------------------------------------------- */
+:root {
+  --canvas: #f4f1ea;
+  --canvas-2: #ece8df;
+  --surface: #fffdf8;
+  --surface-2: #faf7f0;
+  --ink: #1a1814;
+  --ink-2: #46423a;
+  --muted: #7d766a;
+  --faint: #a8a196;
+  --line: #e3ded2;
+  --line-strong: #d2cbba;
+
+  --pos: #1c7a4d;
+  --pos-soft: #e4f1e8;
+  --neg: #ad3018;
+  --neg-soft: #fbe9e4;
+  --warn: #96621a;
+  --warn-soft: #faeeda;
+
+  --shadow-card: 0 1px 2px rgba(26, 24, 20, 0.04), 0 12px 32px -18px rgba(26, 24, 20, 0.22);
+  --shadow-pop: 0 2px 4px rgba(26, 24, 20, 0.06), 0 24px 64px -24px rgba(26, 24, 20, 0.35);
+
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #121110;
+  --canvas-2: #1b1a17;
+  --surface: #1a1916;
+  --surface-2: #211f1b;
+  --ink: #f3efe6;
+  --ink-2: #cdc7b9;
+  --muted: #8e887a;
+  --faint: #6b6558;
+  --line: #2b2924;
+  --line-strong: #3b382f;
+
+  --pos: #64c491;
+  --pos-soft: #15291e;
+  --neg: #f08b74;
+  --neg-soft: #2f1a14;
+  --warn: #ddaa63;
+  --warn-soft: #2a2113;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -18px rgba(0, 0, 0, 0.7);
+  --shadow-pop: 0 2px 4px rgba(0, 0, 0, 0.5), 0 24px 64px -24px rgba(0, 0, 0, 0.85);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --color-canvas: var(--canvas);
+  --color-canvas-2: var(--canvas-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-pos: var(--pos);
+  --color-pos-soft: var(--pos-soft);
+  --color-neg: var(--neg);
+  --color-neg-soft: var(--neg-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv05" 1, "cv08" 1;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--canvas);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  input,
+  button,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* thin, quiet scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border: 3px solid transparent;
+    background-clip: content-box;
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@utility label-xs {
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+@utility card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+@utility hairline {
+  border-top: 1px solid var(--line);
+}
+
+/* subtle paper grain, barely perceptible, adds warmth to large flat areas */
+@utility grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  border-radius: inherit;
+  background-image: radial-gradient(rgba(26, 24, 20, 0.05) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+.dark .grain::after {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 0.5px, transparent 0.5px);
+  mix-blend-mode: screen;
+  opacity: 0.35;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.animate-pop {
+  animation: pop-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
