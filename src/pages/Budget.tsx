@@ -180,7 +180,7 @@ export function BudgetPage() {
                         )}
                       />
                       <Dot color={group.color} size={6} />
-                      <span className="text-[12.5px] font-semibold tracking-tight">
+                      <span className="text-[16px] font-semibold tracking-tight">
                         {group.name}
                       </span>
                       <span className="tnum ml-0.5 text-[10.5px] text-faint">{group.rows.length}</span>
